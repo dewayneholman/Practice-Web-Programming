@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Practice Web Programming</title>
+    <style>
+        #task {
+            white-space: pre-wrap;
+            margin-top: 15px;
+            font-family: monospace;
+        }
+
+        button {
+            margin: 3px 3px 3px 3px;
+        }
+    </style>
+</head>
+<body>
+    <button onclick="task1a()">task 1a</button>
+    <button onclick="task1b()">task 1b</button>
+    <button onclick="task2a()">task 2a</button>
+    <button onclick="task2b()">task 2b</button>
+    <button onclick="task3()">task 3</button>
+    <button onclick="task4()">task 4</button>
+    <button onclick="task5()">task 5</button>
+    <button onclick="task6a()">task 6a</button>
+    <button onclick="task6b()">task 6b</button>
+    <button onclick="allTables(12)">Task 6c</button>
+    <div id="task"></div>
+
+<script>
+function task1a() {  const quantity = Number(prompt("Enter a number"));
+document.querySelector("#task").textContent = `Quantity:  ${quantity}`; }
+
+function task1b() {
+ const quantity = Number(prompt("Enter a number:"));
+const percentage = Number(prompt("Enter a percentage to calculate:"));
+   const result = (percentage / 100) * quantity;
+    document.querySelector("#task").textContent =
+    `Quantity: ${quantity}   
+
+${percentage}% of Quantity (${quantity}) = ${result}`; }
+
+
+function task2a() {
+let grade = Number(prompt("Enter a grade between 1 and 100:"));
+ let letter;
+if (grade >= 91) letter = "A";
+    else if( grade >= 81) letter = "B";
+    else if(grade >= 71) letter = "C";
+    else if(grade >= 61) letter = "D";
+    else letter = "F";
+    document.querySelector("#task").textContent = `(a) Your grade is ${letter}`; }
+
+
+function task2b() {
+ let grade = Number(prompt("Enter a grade between 1 and 100:"));
+ let letter;
+ switch(true){
+ case grade >= 91: letter = "A"; break;
+    case grade >= 81: letter = "B"; break;
+    case grade >= 71: letter = "C"; break;
+    case grade >= 61: letter = "D"; break;
+    default: letter = "F"; }
+    document.querySelector("#task").textContent = `(b) Your grade is ${letter}`; }
+function task3() { let prof = prompt("Enter the professor's name:");  let line = prompt("Enter the line to write:");
+    let times = Number(prompt("Enter number of times to write the line:"));
+    for (let i=1;i<=times;i++) console.log(`${i}:  ${line}`); }
+
+
+function task4() {
+let prof = prompt("Enter professor's name:");
+    let line = prompt("Enter the line to write:");
+    let times = Number(prompt("Enter number of times to write the line:"));
+    let output = "";
+    let i=1;
+    while(i<=times){ output += `${i}: ${line}\n`; i++; }
+    document.querySelector("#task").textContent = output; }
+
+
+const task5 = () => { let prof = prompt("Enter professor's name:"); 
+let line = prompt("Enter the line to write:");
+let times = Number(prompt("Enter number of times to write the line:"));
+let output = "";
+    for(let i=1;i<=times;i++){ output += `${i}: ${line}\n`; }
+    document.querySelector("#task").textContent = output; };
+
+
+function task6a() {
+let output = "";
+    for(let i=1;i<=12;i++){ for(let j=1;j<=12;j++){ output += `${i} x ${j} = ${i*j}\n`; }
+    output += "\n"; }
+    document.querySelector("#task").textContent = output; }
+
+
+function createTable(factor){ let string=""; for(let j=1;j<=12;j++){ string += `${factor} x ${j} = ${factor*j}\n`; } return string + "\n"; }
+
+function task6b(){ let output=""; for(let i=1;i<=12;i++){ output+=createTable(i);}
+ document.querySelector("#task").textContent=output; }
+
+function createTables(factor, delimiter){ let string=""; for(let j=1;  j<=delimiter;j++){ string+=`${factor} x ${j} = ${factor*j}\n`; } return string + "\n"; }
+
+const allTables=(delimiter)=>{ let output=""; 
+    for(let i=1;i<=12;i++){ output+=createTables(i,delimiter);} 
+    document.querySelector("#task").textContent=output; }
+</script>
+</body>
+</html>
